@@ -1,19 +1,22 @@
 {
   "name": "Calculator Spring Boot",
-  "image": "mcr.microsoft.com/devcontainers/java:21",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "devcontainer",
+  "workspaceFolder": "/workspaces/CalculatorMavenProject",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "21",
       "installMaven": "true"
     }
   },
-  "forwardPorts": [8080],
+  "forwardPorts": [8080, 6379, 1521],
   "postCreateCommand": "./mvnw clean install -DskipTests",
   "customizations": {
     "vscode": {
       "extensions": [
         "vscjava.vscode-java-pack",
-        "vmware.vscode-boot-dev-pack"
+        "vmware.vscode-boot-dev-pack",
+        "vscjava.vscode-lombok"
       ],
       "settings": {
         "java.configuration.updateBuildConfiguration": "automatic"
