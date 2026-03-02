@@ -1,14 +1,38 @@
-### Divide two numbers
-GET http://localhost:8080/api/calculator/divide?dividend=10&divisor=2
+### Add two numbers
+POST http://localhost:8080/api/calculator/add
+Content-Type: application/json
 
-### Divide - cached (same params, hits Redis cache)
-GET http://localhost:8080/api/calculator/divide?dividend=10&divisor=2
+{"a": 10, "b": 5}
 
 ### Subtract two numbers
-GET http://localhost:8080/api/calculator/subtract?minuend=100&subtrahend=37
+POST http://localhost:8080/api/calculator/subtract
+Content-Type: application/json
+
+{"a": 100, "b": 37}
+
+### Multiply two numbers
+POST http://localhost:8080/api/calculator/multiply
+Content-Type: application/json
+
+{"a": 6, "b": 7}
+
+### Divide two numbers
+POST http://localhost:8080/api/calculator/divide
+Content-Type: application/json
+
+{"a": 10, "b": 2}
+
+### Divide - cached (same params, hits Redis cache)
+POST http://localhost:8080/api/calculator/divide
+Content-Type: application/json
+
+{"a": 10, "b": 2}
 
 ### Division by zero (returns 500)
-GET http://localhost:8080/api/calculator/divide?dividend=10&divisor=0
+POST http://localhost:8080/api/calculator/divide
+Content-Type: application/json
+
+{"a": 10, "b": 0}
 
 ### Get all calculation history
 GET http://localhost:8080/api/history
@@ -16,8 +40,14 @@ GET http://localhost:8080/api/history
 ### Get history filtered by operation
 GET http://localhost:8080/api/history?operation=divide
 
+### Get addition history only
+GET http://localhost:8080/api/history?operation=add
+
 ### Get subtraction history only
 GET http://localhost:8080/api/history?operation=subtract
+
+### Get multiplication history only
+GET http://localhost:8080/api/history?operation=multiply
 
 ### Health check
 GET http://localhost:8080/actuator/health

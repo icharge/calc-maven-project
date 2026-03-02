@@ -13,10 +13,14 @@ A Spring Boot 3.4.3 REST API demonstrating Redis caching, Oracle DB with Spring 
 
 ### Calculator
 
-| Method | Endpoint | Params | Description |
-|--------|----------|--------|-------------|
-| GET | `/api/calculator/divide` | `dividend`, `divisor` | Integer division (cached) |
-| GET | `/api/calculator/subtract` | `minuend`, `subtrahend` | Integer subtraction (cached) |
+All calculator endpoints accept POST with JSON body `{"a": <int>, "b": <int>}`.
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/calculator/add` | Addition (cached) |
+| POST | `/api/calculator/subtract` | Subtraction (cached) |
+| POST | `/api/calculator/multiply` | Multiplication (cached) |
+| POST | `/api/calculator/divide` | Division (cached) |
 
 ### History
 
@@ -63,7 +67,8 @@ src/main/java/dev/norrapat/testproject/
 ├── CalculatorApplication.java          # Entry point
 ├── calculator/
 │   ├── Calculator.java                 # Business logic with @Cacheable
-│   └── CalculatorController.java       # REST endpoints
+│   ├── CalculationRequest.java         # JSON request DTO
+│   └── CalculatorController.java       # POST REST endpoints
 ├── history/
 │   ├── CalculationHistory.java         # JPA entity
 │   ├── CalculationHistoryRepository.java
