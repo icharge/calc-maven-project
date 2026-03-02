@@ -1,0 +1,23 @@
+### Divide two numbers
+GET http://localhost:8080/api/calculator/divide?dividend=10&divisor=2
+
+### Divide - cached (same params, hits Redis cache)
+GET http://localhost:8080/api/calculator/divide?dividend=10&divisor=2
+
+### Subtract two numbers
+GET http://localhost:8080/api/calculator/subtract?minuend=100&subtrahend=37
+
+### Division by zero (returns 500)
+GET http://localhost:8080/api/calculator/divide?dividend=10&divisor=0
+
+### Get all calculation history
+GET http://localhost:8080/api/history
+
+### Get history filtered by operation
+GET http://localhost:8080/api/history?operation=divide
+
+### Get subtraction history only
+GET http://localhost:8080/api/history?operation=subtract
+
+### Health check
+GET http://localhost:8080/actuator/health
